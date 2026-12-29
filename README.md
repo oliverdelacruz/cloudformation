@@ -1,24 +1,42 @@
-# Cloud Formation - Templates
+# CloudFormation Templates
 
-This repo has templates to create different components or services in AWS through code (YAML).
+This repository contains AWS CloudFormation templates written in YAML for creating and configuring cloud infrastructure.
 
-## Description
+## Components covered
 
-Using cloud formation, we able to setup databases, VPCs, EC2 that will enable us to generate the final IT infrastucture for our projects. 
+The templates are organized around these AWS services and infrastructure areas:
 
-## Content
+- EC2
+- VPC
+- Lambda
+- IAM
+- S3
+- Spark
 
-* EC2
-* VPC
-* Lambda
-* IAM
-* S3
-* Spark
+CloudFormation lets you describe AWS resources as code and deploy them as stacks. Review each template before deploying it, especially when it creates network resources, compute instances, or IAM permissions.
 
 ## Prerequisites
 
-Setup or sign-in for an AWS account. 
+- An AWS account
+- AWS credentials configured for the account where you plan to deploy
+- The AWS CLI, if you want to validate or deploy templates from the command line
+
+To validate a template with the AWS CLI:
+
+```bash
+aws cloudformation validate-template --template-body file://path/to/template.yaml
+```
+
+To deploy one as a stack:
+
+```bash
+aws cloudformation deploy \
+  --template-file path/to/template.yaml \
+  --stack-name my-stack
+```
+
+Replace the example path and stack name with values for the template you are deploying. Some templates may require parameters or additional configuration; check the template before deploying.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details 
+This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.
